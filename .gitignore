@@ -1,0 +1,6 @@
+work/data/*.jsonl
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+.vscode/
+docker-compose.backup.yml
