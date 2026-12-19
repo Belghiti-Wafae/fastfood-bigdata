@@ -1,6 +1,11 @@
+# MinIO binary
+/minio-linux-arm64
+work/data/minio-linux-arm64
+
+# Data files
 work/data/*.jsonl
 .ipynb_checkpoints/
 __pycache__/
 .DS_Store
 .vscode/
-docker-compose.backup.yml
+docker-compose.backup.yml/minio-linux-arm64

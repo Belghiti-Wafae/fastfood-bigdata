@@ -12,7 +12,7 @@ docker compose build jupyter
 docker compose up -d
 docker exec kafka /opt/kafka/bin/kafka-topics.sh --create --topic orders \
   --partitions 3 --replication-factor 1 --bootstrap-server kafka:9092
-mc alias set local http://localhost:9000 admin password123
+mc alias set local http://localhost:9000 admin miniowafae123
 mc mb --ignore-existing local/lake
 ```
 

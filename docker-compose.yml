@@ -1,5 +1,8 @@
 x-spark: &spark
   image: fastfood-spark
+  build:
+    context: .
+    dockerfile: Dockerfile
   user: root
   networks: [bigdata]
 
@@ -22,12 +25,15 @@ services:
     networks: [bigdata]
 
   minio:
-    image: minio/minio
+    image: fastfood-minio:local
+    build:
+      context: .
+      dockerfile: Dockerfile.minio
     container_name: minio
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: admin
-      MINIO_ROOT_PASSWORD: password123
+      MINIO_ROOT_PASSWORD: miniowafae123
     ports: ["9000:9000", "9001:9001"]
     volumes: [minio_data:/data]
     networks: [bigdata]
@@ -57,7 +63,6 @@ services:
 
   jupyter:
     <<: *spark
-    build: .
     container_name: jupyter
     hostname: jupyter
     command: jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --ServerApp.token='' --ServerApp.password=''
